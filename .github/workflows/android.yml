@@ -1,54 +1,55 @@
 name: Build Android APK
 
 on:
- workflow_dispatch:
- push:
-  branches: -main
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
- build:
-  runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-env:
-  ANDROID_HOME: /usr/local/lib/android/sdk
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
 
-steps:
-   name: Checkout Repository
-   uses: actions/checkout@v5
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
 
-   name: Setup Java
-   uses: actions/setup-java@v5
-   with:
-      distribution: temurin
-      java-version: '17'
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
 
-   name: Locate Android SDK Manager
-   run: |
-      echo "ANDROID_HOME=$ANDROID_HOME"
-      SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)
-      if [ -z "$SDKMANAGER" ]; then
-        echo "ERROR: sdkmanager tidak ditemukan"
-        exit 1
-      fi
-      echo "SDKMANAGER=$SDKMANAGER" >> $GITHUB_ENV
-      echo "$(dirname "$SDKMANAGER")" >> $GITHUB_PATH
+      - name: Locate Android SDK Manager
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: sdkmanager tidak ditemukan"
+            exit 1
+          fi
+          echo "SDKMANAGER=$SDKMANAGER" >> $GITHUB_ENV
+          echo "$(dirname "$SDKMANAGER")" >> $GITHUB_PATH
 
-   name: Install Android SDK Packages
-   run: |
-      yes | "$SDKMANAGER" --licenses || true
-      "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - name: Install Android SDK Packages
+        run: |
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
-   name: Setup Gradle
-   uses: gradle/actions/setup-gradle@v4
-   with:
-      gradle-version: '8.9'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-   name: Build APK
-   run: gradle --no-daemon assembleDebug
+      - name: Build APK
+        run: ./gradlew assembleDebug --no-daemon
 
-   name: Upload APK
-   uses: actions/upload-artifact@v4    
-   with: 
-    name: RTFReader-debug-apk
-    path: app/build/outputs/apk/debug/app-debug.apk
-    if-no-files-found: error
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RTFReader-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
