@@ -51,4 +51,4 @@ steps:
    with: 
     name: RTFReader-debug-apk
     path: app/build/outputs/apk/debug/app-debug.apk
-   if-no-files-found: error
+    if-no-files-found: error
