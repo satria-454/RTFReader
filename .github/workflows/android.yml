@@ -49,6 +49,6 @@ steps:
    name: Upload APK
    uses: actions/upload-artifact@v4    
    with: 
-   name: RTFReader-debug-apk
-   path: app/build/outputs/apk/debug/app-debug.apk
+    name: RTFReader-debug-apk
+    path: app/build/outputs/apk/debug/app-debug.apk
    if-no-files-found: error
