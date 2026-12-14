@@ -45,7 +45,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
