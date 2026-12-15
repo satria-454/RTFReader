@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">RTFReader</string>
+    <string name="open_rtf">Buka File RTF</string>
+    <string name="placeholder_content">Pilih file .rtf untuk membaca isinya.</string>
+</resources>
